@@ -1,0 +1,21 @@
+{
+  "name": "guoguo882010/ip-verify",
+  "description": "验证ip地址是否可以访问系统",
+  "type": "library",
+  "license": "MIT",
+  "authors": [
+    {
+      "name": "47088845",
+      "email": "47088845@qq.com"
+    }
+  ],
+  "autoload": {
+    "psr-4": {
+      "RSHDSDK\\IPVerify\\": "src/"
+    }
+  },
+  "require": {
+    "php": ">=7.1",
+    "ext-json": "*"
+  }
+}
