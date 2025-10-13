@@ -19,16 +19,17 @@ class IPVerify
 
     /**
      * @param string $ip
+     * @param string $verify_domain
      * @throws Exception
      */
-    public function __construct(string $ip)
+    public function __construct(string $ip, string $verify_domain)
     {
         $this->ip = $ip;
 
-        $this->domain = getenv('RSHD_IP_VERIFY_URL');
+        $this->domain = $verify_domain;
 
-        if (!$this->domain) {
-            throw new \InvalidArgumentException('未设置环境变量 RSHD_IP_VERIFY_URL');
+        if (empty($this->domain)) {
+            throw new \InvalidArgumentException('verify_domain 不能为空');
         }
 
         $this->checkIP();
@@ -36,12 +37,13 @@ class IPVerify
 
     /**
      * @param string $ip
+     * @param string $verify_domain
      * @return bool
      * @throws Exception
      */
-    public static function check(string $ip)
+    public static function check(string $ip, string $verify_domain)
     {
-        $v = new self($ip);
+        $v = new self($ip,$verify_domain);
         return $v->verify();
     }
 
